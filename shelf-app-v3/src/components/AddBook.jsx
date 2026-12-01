@@ -64,10 +64,14 @@ function AddBook() {
             <input
               id="rating"
               className="input"
+              step = "0.1"
             type="number"
             min="1"
             max="5"
-            {...register("rating", { required: "Enter a rating" })}
+            {...register("rating", { required: "Enter a rating",
+              min: {value: "1", message: "Rating must be greater than zero"},
+              max: {value: "5", message: "Rating must not be more than 5;"}
+             })}
           />
         </div>
         }
